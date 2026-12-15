@@ -1,14 +1,61 @@
-# Ghi chú cho AI agent (Antigravity / Gemini, Claude)
+# Hướng dẫn chung dành cho AI Agent
 
-Repo này được **hai AI cùng sửa**: Antigravity (Gemini) và Claude Code. Trước khi sửa bất kỳ file nào:
+Repo này được sử dụng chung bởi bốn công cụ AI: **Codex**, **Antigravity**, **Grok Build** và **Claude Code**. Tất cả hiện đang được sử dụng ở **bản Free**. Các Agent cùng làm việc trên một thư mục dự án cục bộ; không mặc định rằng chúng có thể tự gọi API của nhau hoặc tự động trao đổi theo thời gian thực.
 
-1. Chạy `git status` và `git log --oneline -10` để xem thay đổi mới, kể cả phần chưa commit của agent kia.
-2. Đọc mục "Nhật ký thay đổi" bên dưới. Không hoàn tác những thay đổi được ghi ở đó nếu người dùng chưa yêu cầu.
-3. Sửa xong thì ghi thêm một dòng vào nhật ký: ngày, agent, file, nội dung.
+Trước khi sửa bất kỳ file nào, mỗi Agent phải:
 
-## Quy ước chung
+1. Đọc file `AGENTS.md` này. Nếu ứng dụng không tự động nạp file, người dùng phải yêu cầu Agent đọc file trước khi làm việc.
+2. Chạy `git status` và `git log --oneline -10` để kiểm tra thay đổi mới, bao gồm cả thay đổi chưa commit.
+3. Đọc mục "Nhật ký thay đổi" bên dưới và các ghi chú liên quan trong `AI_TEAM/` nếu thư mục này đã được tạo.
+4. Không hoàn tác hoặc ghi đè thay đổi của Agent khác nếu người dùng chưa yêu cầu.
+5. Sau khi hoàn thành, cập nhật nhật ký theo đúng quy định bên dưới.
+
+## Vai trò tham khảo của các Agent
+
+Các vai trò sau chỉ là cách phân công công việc mặc định; người dùng có thể thay đổi tùy nhiệm vụ:
+
+- **Antigravity:** triển khai tính năng, chỉnh sửa nhiều file và xử lý công việc phát triển chính.
+- **Codex:** phân tích yêu cầu, kiểm tra logic, tìm lỗi, review và đề xuất cải thiện code.
+- **Grok Build:** đánh giá độc lập, phản biện giải pháp và đề xuất hướng xử lý khác.
+- **Claude Code:** hỗ trợ lập trình, phân tích và review khi được giao nhiệm vụ.
+
+Không bắt buộc phải gọi cả bốn Agent cho mọi công việc. Ưu tiên dùng Agent phù hợp nhất để tiết kiệm quota miễn phí.
+
+## Quy tắc chung
+
 - Menu trên cùng (`.atg-nav`) dùng chung cho mọi trang: chỉ sửa ở `nav.css` và `nav.js`, không sửa riêng trong từng file HTML.
 - Trang mới phải chép nguyên khối `<nav class="atg-nav">` của trang có sẵn và nạp `nav.css` + `nav.js`.
+- Chỉ chỉnh sửa những file cần thiết cho nhiệm vụ được giao; không định dạng lại hoặc viết lại file không liên quan.
+- Trước khi sửa, kiểm tra thay đổi hiện có trong Git. Không giả định rằng file đang ở trạng thái sạch.
+- Không để hai Agent cùng chỉnh sửa một file trong cùng thời điểm. Nếu phát hiện file có thay đổi mới từ Agent khác, phải đọc và hiểu thay đổi đó trước khi tiếp tục.
+- Không tự ý chạy lệnh có thể xóa dữ liệu, ghi đè hàng loạt, reset hoặc checkout làm mất thay đổi chưa commit.
+- Không tự ý commit, push, deploy hoặc thay đổi cấu hình dịch vụ bên ngoài nếu người dùng chưa yêu cầu.
+- Sau khi sửa, kiểm tra phần code liên quan và chạy các bước kiểm thử phù hợp với dự án. Nêu rõ nếu chưa thể kiểm thử.
+- Không tự tạo API key, không yêu cầu người dùng cung cấp mật khẩu/token, và không tìm cách dùng chung phiên đăng nhập hoặc hạn mức tài khoản giữa các ứng dụng.
+
+## Quy tắc phối hợp trên gói Free
+
+- Các Agent phối hợp thông qua thư mục dự án, Git và tài liệu Markdown dùng chung; không mặc định có kết nối giao tiếp trực tiếp giữa các ứng dụng.
+- Không thiết kế quy trình phụ thuộc vào API trả phí hoặc dịch vụ cần gói Pro.
+- Không chạy vòng lặp Agent tự động liên tục. Mỗi lượt phối hợp phải có nhiệm vụ, đầu vào và điều kiện kết thúc rõ ràng để tránh tiêu hao quota.
+- Khi bàn giao công việc, Agent hoàn thành phải ghi rõ file đã đọc/sửa, thay đổi đã thực hiện, kiểm thử đã chạy, vấn đề còn tồn tại và việc cần Agent tiếp theo xử lý.
+- Agent tiếp nhận phải đọc các ghi chú bàn giao và kiểm tra trạng thái file/Git trước khi sửa.
+- Nếu quota miễn phí hết hoặc công cụ không còn cho phép thực hiện tác vụ, Agent phải dừng và báo người dùng; không tự chuyển sang dịch vụ trả phí.
+
+## Tài liệu phối hợp trong thư mục AI_TEAM
+
+Khi thư mục `AI_TEAM/` được tạo, sử dụng các file sau làm nơi trao đổi chung:
+
+- `AI_TEAM/TASKS.md`: nhiệm vụ, trạng thái, Agent phụ trách và người/Agent tiếp nhận.
+- `AI_TEAM/DISCUSSION.md`: câu hỏi, nhận xét, phản biện và phản hồi giữa các Agent.
+- `AI_TEAM/CODE_REVIEW.md`: phát hiện review, mức độ nghiêm trọng, file/dòng liên quan và đề xuất sửa.
+- `AI_TEAM/CHANGELOG.md`: bản ghi thay đổi theo từng lượt phối hợp.
+
+Mỗi ghi chú phải có ngày, tên Agent và nội dung cụ thể. Không xóa ghi chú cũ nếu chưa được người dùng yêu cầu. Khi một nhiệm vụ hoàn tất, cập nhật trạng thái trong `TASKS.md` và ghi kết quả vào `CHANGELOG.md`.
+
+## Nhật ký thay đổi
+
+Mỗi thay đổi code phải được ghi thành một mục ngắn, gồm ngày, Agent, file được chỉnh sửa và nội dung thay đổi. Giữ nguyên các mục lịch sử đã có; chỉ bổ sung mục mới, không viết lại hoặc rút gọn lịch sử.
 
 ## Nhật ký thay đổi
 - 07/12/2026 · Codex · `styles.css`, `tierlist.html`: giảm logo ATG trong `header.top` từ 72px xuống 64px trên desktop và thu nhỏ tương ứng trên màn hình hẹp.

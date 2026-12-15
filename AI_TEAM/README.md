@@ -95,6 +95,8 @@ Claude là điều phối chính nhưng không mặc định phải trực tiế
 3. Ghi **phiếu bàn giao** (mẫu bên dưới) vào cuối nhiệm vụ trong `TASKS.md`.
 4. Ghi phát hiện review vào `CODE_REVIEW.md`, vấn đề cần bàn vào `DISCUSSION.md`.
 
+**Ghi chú bổ sung 14/12/2026 (lượt 18; các bước ngay trên được giữ nguyên làm lịch sử):** câu "làm xong thì chuyển `REVIEW`" ở bước 1 phần "Khi KẾT THÚC" không còn là quy định hiện hành về chuyển trạng thái. Quy định hiện hành nằm ở mục 13.9 (đoạn bổ sung lượt 17 và lượt 18) và là căn cứ khi có nội dung khác nhau: AI được giao chuyển nhiệm vụ của mình sang `COMPLETED` sau khi hoàn tất và bàn giao; Claude kiểm tra kết quả bàn giao, sau đó chuyển sang `REVIEW` nếu nhiệm vụ đã sẵn sàng để đánh giá; người dùng quyết định `ACCEPTED`, AI không được tự xác nhận thay người dùng. Các việc còn lại ở bước 1 (gỡ khóa tệp) và bước 2–4 vẫn áp dụng. Khi bàn giao chưa đạt yêu cầu: xem mục 13.9, đoạn bổ sung lượt 18.
+
 ### Mẫu phiếu bàn giao
 
 ```markdown
@@ -180,6 +182,10 @@ Tối ưu tài nguyên **không được** làm giảm chất lượng code, đ�
 - **Chỉ người dùng** có quyền chuyển nhiệm vụ sang `DONE`.
 
 **Quyền thực hiện khác quyền nghiệm thu.** AI được báo cáo công việc đã hoàn thành về mặt kỹ thuật (chuyển nhiệm vụ sang `REVIEW`, ghi kết quả và các kiểm tra đã chạy) nhưng không được tự xác nhận nhiệm vụ đã hoàn thành chính thức. Nghiệm thu thuộc về người dùng. Các loại quyền khác (đọc repository, sửa tài liệu `AI_TEAM/`, sửa mã nguồn, thao tác Git) được phân biệt ở mục 16.
+
+**Cập nhật 14/12/2026 (bổ sung):** AI được giao có thêm quyền đặt trạng thái `COMPLETED` (đã hoàn thành chỉnh sửa); `ACCEPTED` (người dùng chấp nhận kết quả) và `DONE` chỉ do người dùng quyết định. Chi tiết: mục 13.9, nguyên tắc 6.
+
+**Bổ sung ngày 14/12/2026 (lượt 17):** quyền đặt `REVIEW` do Claude (Project Coordinator & Analyst) đảm nhận sau khi kiểm tra kết quả bàn giao; AI được giao tự đặt `COMPLETED` cho nhiệm vụ của mình. Khi khác với câu ngay trên, đoạn này là căn cứ. Xem mục 13.9, đoạn bổ sung lượt 17.
 
 ## 11. Đính chính thông tin lịch sử
 
@@ -280,6 +286,8 @@ Các quy định 13.5–13.8 được ghi theo yêu cầu của người dùng n
 - **Giới hạn của phê duyệt mô hình:** không phải phê duyệt một nhánh cụ thể cho một nhiệm vụ cụ thể, và không cho AI quyền sửa mã nguồn. Quyền sửa mã nguồn vẫn gắn đồng thời với mã nhiệm vụ, nhánh đã phê duyệt, AI được giao và phạm vi chỉnh sửa cụ thể (quyết định ngày 09/12/2026; mục 16.3).
 - **Vẫn chờ phê duyệt (không nằm trong phê duyệt ngày 12/12/2026):** bảng vai trò từng nhánh ở mục 13.6 và bảng "Gợi ý phân nhóm" bên dưới (loại nhiệm vụ gắn với nhánh đề xuất); phần "Điều kiện tích hợp vào `custom`" của mục 13.6; quy trình quản lý nhánh cho thay đổi tài liệu `AI_TEAM/` và quyền commit (mục 13.7, D-004); cơ chế khóa tệp và việc nhiều AI làm tuần tự trên cùng một nhánh (mục 12); cách phê duyệt "Phạm vi chỉnh sửa" (mục 16.3); Git Worktree (mục 13.8); và các quy trình chi tiết khác của mục 13.5 mà bốn ý đã phê duyệt không nêu (gồm việc Claude đánh giá nhánh riêng cho nhiệm vụ triển khai song song). Phần "Bảo vệ `custom`" của mục 13.6 đã được phê duyệt riêng ngày 11/12/2026 và giữ nguyên; các hạn chế an toàn ở 13.3, 13.4 tiếp tục áp dụng đầy đủ.
 
+**Cập nhật 14/12/2026 (bổ sung):** mục 13.9 ghi nhận thêm các nội dung đã phê duyệt ngày 14/12/2026 về nhánh `feature/ai-team-docs` và quy trình chỉnh sửa tài liệu; với các nội dung đó, đoạn dẫn nhập và khối 12/12/2026 ngay trên được giữ nguyên làm lịch sử, mục 13.9 là căn cứ.
+
 - **Nhánh gắn với nhiệm vụ, không gắn với AI.** Không cố định mỗi AI một nhánh và không mặc định mỗi AI có nhánh riêng.
 - **Claude đề xuất nhánh** cho từng nhiệm vụ dựa trên nội dung, phạm vi và mức độ độc lập của nhiệm vụ, ghi vào trường "Nhánh" của nhiệm vụ trong `TASKS.md`.
 - Trường "Nhánh" có hai trạng thái: **Đề xuất** (chưa có hiệu lực, AI chưa được sửa mã nguồn) và **Đã phê duyệt** (ghi rõ người dùng cho phép và ngày). **AI chỉ được làm việc trên nhánh đã được người dùng cho phép hoặc đã được xác định rõ trong nhiệm vụ.** Chỉ Claude ghi/điều chỉnh đề xuất; chỉ người dùng phê duyệt. Quyền sửa mã nguồn còn gắn với mã nhiệm vụ, AI được giao và phạm vi chỉnh sửa cụ thể; phê duyệt một nhánh **không** đồng nghĩa AI được tự do chỉnh sửa toàn bộ mã nguồn trên nhánh đó (mục 16.3).
@@ -324,11 +332,52 @@ Nguồn: mô tả của người dùng ngày 08/12/2026. Vai trò các nhánh ch
 - Trước khi sửa mã nguồn, nhánh hiện tại của working tree phải trùng với nhánh đã phê duyệt của nhiệm vụ. Nếu không trùng (kể cả đang ở `custom` hoặc `main`), **dừng và báo cáo người dùng**, không tự chuyển nhánh.
 - Ưu tiên hiện tại: phối hợp **tuần tự** kết hợp khóa tệp. Bảng khóa áp dụng cho working tree chung, không phụ thuộc nhánh.
 - Tài liệu `AI_TEAM/` nằm trong repository nên cũng thuộc phạm vi quy định này. Cách xử lý nhánh cho thay đổi tài liệu đang chờ người dùng quyết định ở D-004; trong lúc chờ, chỉ chỉnh sửa tài liệu `AI_TEAM/` khi người dùng yêu cầu rõ trong lượt làm việc, tránh thay đổi không cần thiết, và không hoàn nguyên hay di chuyển các thay đổi tài liệu hiện có khi chưa được người dùng cho phép.
+- **Cập nhật 14/12/2026 (bổ sung; bullet ngay trên được giữ nguyên làm lịch sử):** nhánh cho tài liệu `AI_TEAM/` là `feature/ai-team-docs`, và việc chỉnh sửa tài liệu thực hiện theo mục 13.9 (nhiệm vụ được giao và người dùng xác nhận trước, một AI ghi tại một thời điểm, khóa tệp, thao tác Git do người dùng). Các phần còn lại của mục 13.7 chưa thay đổi.
 
 ### 13.8 Git Worktree (chỉ đề xuất, chưa triển khai)
 
 - Trong tương lai có thể nghiên cứu Git Worktree để mỗi nhánh có một thư mục làm việc riêng, giúp nhiều AI triển khai song song an toàn hơn.
 - **Chỉ đề xuất.** Không tạo worktree, không đổi cấu hình hay cách làm việc khi chưa có sự đồng ý của người dùng. Nếu cần đánh giá, Claude ghi vào `DISCUSSION.md`.
+- **Cập nhật 14/12/2026 (bổ sung; nội dung trên được giữ nguyên làm lịch sử):** Git Worktree chưa cần thiết trong giai đoạn hiện tại (một working tree chung, làm tuần tự; mục 13.9) và không được triển khai.
+
+### 13.9 Quản lý và phát triển tài liệu `AI_TEAM/` trên nhánh `feature/ai-team-docs`
+
+Ghi nhận ngày 14/12/2026 theo yêu cầu của người dùng (`SUMMARIES/DECISIONS.md`, `DISCUSSION.md` D-004). Mục này bổ sung và không thay đổi các quy định đã được phê duyệt. Với các nội dung nêu ở đây, khi khác với đoạn dẫn nhập hoặc khối 12/12/2026 của mục 13.5, hoặc câu về tài liệu ở mục 13.7, mục 13.9 là căn cứ (các đoạn cũ được giữ nguyên làm lịch sử).
+
+**Phân biệt trạng thái phê duyệt**
+
+- **Đã phê duyệt trước đây, giữ nguyên:** bảo vệ `main` (mục 13.4); bảo vệ `custom` (mục 13.6, 11/12/2026); mô hình Task-Based Branch Assignment (12/12/2026); quyền sửa mã nguồn gắn đồng thời với mã nhiệm vụ, nhánh đã phê duyệt, AI được giao và phạm vi cụ thể (mục 16.3, 09/12/2026); bốn loại quyền (mục 16); chỉ người dùng chuyển `DONE` (mục 10). Nhánh `feature/ai-team-docs` do người dùng tạo từ `custom`.
+- **Phê duyệt trong nhiệm vụ ngày 14/12/2026:** sáu nguyên tắc bên dưới. Git Worktree: chưa cần thiết trong giai đoạn hiện tại, không triển khai (mục 13.8).
+- **Chưa ghi nhận thành quy định trong tài liệu, không được suy ra từ mục này:** các nội dung khác của bản tổng hợp D-004 ngày 13/12/2026 (người dùng cho biết đã phê duyệt trong trao đổi; bản tổng hợp chỉ có trong trao đổi), gồm vai trò từng nhánh và điều kiện, quyền hạn tích hợp vào `custom`, cơ chế đồng bộ tài liệu bằng Git Merge và xử lý xung đột, cách phê duyệt phạm vi chỉnh sửa mã nguồn (mục 16.3); quy trình tích hợp tài liệu sang nhánh khác mà người dùng nêu ngày 14/12/2026 (review, push lên Fork, Pull Request, merge vào `custom`; do người dùng thực hiện). Bảng "Gợi ý phân nhóm" và việc đề xuất nhánh riêng cho nhiệm vụ song song ở mục 13.5 cũng chưa được ghi nhận lại. D-004 vẫn `OPEN`.
+
+**Sáu nguyên tắc (đã phê duyệt ngày 14/12/2026)**
+
+1. **Nhánh quản lý tài liệu.** `feature/ai-team-docs` là nhánh quản lý tài liệu `AI_TEAM/`; tài liệu chỉ được chỉnh sửa chính thức trên nhánh này. Cả bốn AI có thể tham gia chỉnh sửa theo nhiệm vụ được giao; tệp nào do AI nào sửa theo phạm vi của nhiệm vụ (mục 15.5 vẫn là mặc định: Claude chịu trách nhiệm chính `SUMMARIES/`). Không tự ý tạo hoặc chuyển nhánh (mục 13.3). Khi cần sửa tài liệu mà working tree không ở nhánh này thì dừng và báo cáo người dùng, theo cách áp dụng mục 13.7.
+2. **Phân công nhiệm vụ.** Claude điều phối, phân tích và phân công. Mỗi lượt chỉnh sửa tài liệu phải có mã nhiệm vụ, AI phụ trách, phạm vi tệp và nội dung cụ thể. Người dùng xác nhận phân công trước khi thực hiện; xác nhận chỉ có hiệu lực cho lượt và các tệp nêu rõ (mục 13.7).
+3. **Chỉnh sửa tuần tự.** Mỗi thời điểm chỉ một AI được ghi vào working tree (cả tài liệu lẫn mã nguồn). Các AI khác được đọc, phân tích và review nhưng không được ghi đồng thời. Không tạo nhánh riêng cho từng AI (mục 13.5).
+4. **Khóa tệp.** Dùng khóa logic trong `TASKS.md`, mục "Khóa tệp": ghi tệp, mã nhiệm vụ, AI phụ trách, thời điểm bắt đầu và trạng thái (mục 12.2). Mỗi lượt chỉnh sửa tài liệu đăng ký khóa trước khi sửa (kể cả khi chỉ một AI hoạt động) và giải phóng khi hoàn thành công việc. Không tự ý giải phóng khóa khi chưa xác minh trạng thái công việc; khóa của AI khác không được giải phóng (mục 12.4). Khóa logic không thay thế nguyên tắc 3.
+5. **Quyền thao tác Git.** AI được chỉnh sửa tài liệu trong phạm vi nhiệm vụ đã được phê duyệt. AI không tự ý stage (`git add`), commit, push, pull, merge, rebase, cherry-pick hay thao tác Git làm thay đổi repository (mục 13.3, 16.4). Người dùng trực tiếp quyết định và thực hiện các thao tác Git. Cần thao tác khác thì đề xuất và chờ cho phép (từng thao tác, từng lần).
+6. **Review và nghiệm thu.** Phân biệt ba trạng thái: `COMPLETED` (AI được giao đã hoàn thành chỉnh sửa trong phạm vi nhiệm vụ, đã giải phóng khóa và ghi phiếu bàn giao), `REVIEW` (chờ kiểm tra, đánh giá) và `ACCEPTED` (người dùng chấp nhận kết quả). `ACCEPTED` và `DONE` chỉ do người dùng quyết định; AI chỉ ghi nhận khi người dùng đã nói rõ, kèm ngày. Chấp nhận nội dung không đồng nghĩa với commit (thao tác Git thuộc người dùng, nguyên tắc 5) hoặc chuyển nhiệm vụ sang `DONE`. Cách áp dụng với quy định cũ: AI được giao được đặt `COMPLETED` và `REVIEW` (mục 10); các chỗ ghi AI báo hoàn thành kỹ thuật bằng `REVIEW` (mục 6, 10, 14; quyết định 08/12/2026) vẫn đúng về nguyên tắc AI không tự xác nhận hoàn thành; nhiệm vụ đang ở `REVIEW` trước ngày 14/12/2026 (T-001) giữ nguyên, không đổi hồi tố.
+
+**Không thay đổi bởi mục này:** vai trò của bốn AI (mục 3); bảo vệ `main` và `custom`; mô hình Task-Based Branch Assignment; điều kiện sửa mã nguồn (mục 16.3); trạng thái T-001 (`REVIEW`) và D-004 (`OPEN`); `AGENTS.md`.
+
+**Bổ sung ngày 14/12/2026 (lượt 17): quy định chuyển trạng thái `COMPLETED`, `REVIEW` và phạm vi áp dụng.** Người dùng đã xác nhận đồng ý với hai phương án do Claude đề xuất (phương án là đề xuất của AI; quy định dưới đây là quyết định của người dùng). Đoạn này làm rõ nguyên tắc 6 ngay trên; với các nội dung nêu ở đây, khi khác với câu "AI được giao được đặt `COMPLETED` và `REVIEW`" ở nguyên tắc 6, đoạn bổ sung 14/12/2026 ở mục 10, hoặc các chỗ ghi AI chuyển `REVIEW` khi xong (mục 6, 10, 14), thì đoạn này là căn cứ (các đoạn cũ được giữ nguyên làm lịch sử):
+
+1. **Quyền chuyển trạng thái.** AI được giao nhiệm vụ tự chuyển nhiệm vụ của mình sang `COMPLETED` sau khi hoàn tất công việc và bàn giao kết quả. Claude, với vai trò Project Coordinator & Analyst, kiểm tra kết quả bàn giao và chuyển nhiệm vụ sang `REVIEW` khi nhiệm vụ đã sẵn sàng để đánh giá. Nếu Claude là AI trực tiếp thực hiện nhiệm vụ, Claude vẫn phải phân biệt rõ vai trò thực hiện (đặt `COMPLETED`) và vai trò điều phối (đặt `REVIEW`), và không được tự xem kết quả của mình là đã được người dùng nghiệm thu; cách áp dụng: nhật ký trạng thái ghi hai dòng riêng và nêu rõ vai trò trong từng dòng. Người dùng quyết định việc chấp nhận kết quả (`ACCEPTED`); AI không được tự ý xác nhận thay người dùng.
+2. **Phạm vi áp dụng.** `COMPLETED` và `ACCEPTED` áp dụng chung cho tất cả nhiệm vụ được quản lý trong `TASKS.md`, gồm nhiệm vụ phát triển mã nguồn, kiểm thử, đánh giá và quản lý tài liệu; không giới hạn ở nhiệm vụ chỉnh sửa tài liệu `AI_TEAM/`. Không hồi tố với nhiệm vụ đã tồn tại trước khi quy định được bổ sung (ngày 14/12/2026; hiện chỉ có T-001): giữ nguyên trạng thái hiện có, đặc biệt T-001 giữ `REVIEW`.
+
+**Bổ sung ngày 14/12/2026 (lượt 18): xử lý khi bàn giao chưa đạt yêu cầu và liên kết ở mục 6, 14.** Người dùng đã đồng ý với phương án xử lý hai vấn đề còn tồn tại sau lượt 17 (phương án do Claude nêu; quy định dưới đây là quyết định của người dùng ngày 14/12/2026, sau các quyết định ở lượt 16 và 17). Đoạn này bổ sung cho đoạn lượt 17; với các nội dung nêu ở đây, khi khác với các câu cũ ở mục 6, 10, 14 hoặc nguyên tắc 6, đoạn lượt 17 và đoạn này là căn cứ áp dụng hiện hành (các đoạn cũ được giữ nguyên làm lịch sử):
+
+1. **Liên kết ở mục 6 và mục 14.** Mục 6 (bước 1 phần "Khi KẾT THÚC") và mục 14 (bullet về `REVIEW`) có ghi chú bổ sung ngày 14/12/2026 (lượt 18) dẫn tới mục này; nội dung cũ ở hai mục được giữ nguyên. Quy định hiện hành: AI được giao chuyển nhiệm vụ của mình sang `COMPLETED` sau khi hoàn tất và bàn giao; Claude kiểm tra kết quả bàn giao, sau đó chuyển sang `REVIEW` nếu nhiệm vụ đã sẵn sàng để đánh giá; người dùng quyết định `ACCEPTED`, AI không được tự xác nhận thay người dùng.
+2. **Khi bàn giao chưa đạt yêu cầu.**
+   - Khi Claude kiểm tra bàn giao và phát hiện thiếu sót, nhiệm vụ **chưa** được chuyển sang `REVIEW`.
+   - Claude ghi rõ nội dung còn thiếu, lý do chưa đạt và yêu cầu bổ sung. Nơi ghi theo quy tắc hiện có (mục 5, quy tắc 8): `DISCUSSION.md`, hoặc `CODE_REVIEW.md` với phát hiện gắn với tệp/đoạn code cụ thể. Claude không sửa nội dung hay trạng thái của nhiệm vụ được giao cho AI khác.
+   - AI được giao nhiệm vụ chịu trách nhiệm bổ sung và tự chuyển trạng thái nhiệm vụ của mình từ `COMPLETED` về `IN_PROGRESS`.
+   - Sau khi hoàn tất bổ sung, AI phụ trách chuyển lại `COMPLETED` và bàn giao để Claude kiểm tra lần nữa.
+   - Claude chỉ chuyển sang `REVIEW` khi kết quả bàn giao đã đáp ứng yêu cầu kiểm tra; nếu vẫn chưa đạt thì lặp lại quy trình trên.
+   - Tóm tắt luồng trạng thái: `IN_PROGRESS` → `COMPLETED` (AI được giao) → đạt: `REVIEW` (Claude); chưa đạt: `IN_PROGRESS` (AI được giao) → `COMPLETED` (AI được giao) → Claude kiểm tra lại. `ACCEPTED` và `DONE` do người dùng quyết định.
+3. **Giới hạn quyền.** AI chỉ được cập nhật trạng thái và nội dung của nhiệm vụ được giao cho mình. Claude thực hiện vai trò điều phối, kiểm tra và cập nhật trạng thái `REVIEW` theo quy định đã duyệt. Người dùng là người duy nhất có quyền quyết định `ACCEPTED` và chuyển nhiệm vụ sang `DONE`. Không bổ sung quyền cho AI khác sửa nhiệm vụ hoặc đổi trạng thái của nhiệm vụ không được giao cho mình.
+4. **Không hồi tố.** Quy định này không hồi tố T-001 hay nhiệm vụ đã tồn tại trước ngày 14/12/2026; T-001 tiếp tục giữ `REVIEW`.
 
 ## 14. Kiểm thử và Code Review
 
@@ -340,6 +389,7 @@ Phân công giữ nguyên: **Codex** kiểm tra logic và chất lượng code; 
 
 - Chỉ thực hiện những bước đánh giá thực sự cần thiết theo độ phức tạp của nhiệm vụ (xem mục 9.1).
 - Không coi nhiệm vụ là hoàn thành chỉ vì code đã được viết hoặc đã được review. `REVIEW` nghĩa là đã làm xong về kỹ thuật và đang chờ kiểm tra; chỉ đề xuất `DONE` khi đã có kết quả kiểm tra phù hợp với phạm vi nhiệm vụ, và việc chuyển `DONE` vẫn thuộc về người dùng.
+- **Ghi chú bổ sung 14/12/2026 (lượt 18; bullet ngay trên được giữ nguyên làm lịch sử):** `REVIEW` được hiểu theo mục 13.9: nhiệm vụ chờ kiểm tra, đánh giá, do Claude chuyển sang sau khi kiểm tra kết quả bàn giao (AI được giao đặt `COMPLETED` trước đó). Khi khác với bullet ngay trên, đoạn bổ sung lượt 17 và lượt 18 ở mục 13.9 là căn cứ áp dụng hiện hành. Người dùng quyết định `ACCEPTED`; chỉ người dùng chuyển `DONE`.
 - Nhiệm vụ không liên quan đến code (tài liệu, cấu hình tài liệu, cấu trúc thư mục): dùng cách xác minh phù hợp (đọc lại nội dung, đối chiếu tham chiếu, kiểm tra tệp tồn tại) thay vì kiểm thử phần mềm; ghi cách xác minh vào mục "Kiểm thử đã chạy" của phiếu bàn giao.
 - Chưa thể kiểm thử thì nêu rõ lý do, không ghi như đã kiểm thử.
 
@@ -454,6 +504,8 @@ Các quyền dưới đây **không mặc định giống nhau**. Có quyền n�
 | 2. Chỉnh sửa tài liệu `AI_TEAM/` | AI có phần việc thuộc nhiệm vụ của mình (mục 10); Claude cho phần tổng hợp và `SUMMARIES/` | Trong lúc D-004 còn `OPEN` hoặc working tree ở `custom`: chỉ khi người dùng yêu cầu rõ trong lượt làm việc (mục 13.7); append-only (mục 7, 11); khóa tệp khi nhiều AI hoạt động cùng lúc (mục 12) | Mã nguồn; `AGENTS.md`; thao tác Git |
 | 3. Chỉnh sửa mã nguồn | AI được giao nhiệm vụ | Đủ 4 yếu tố ở mục 16.3, đúng nhánh (mục 13.7) và đã đăng ký khóa tệp (mục 12) | `main` và `custom` (việc tích hợp vào `custom` thuộc quyền 4 và mục 13.6); tệp ngoài phạm vi; `AGENTS.md`; thao tác Git |
 | 4. Thao tác Git làm thay đổi repository | Không AI nào mặc định | Người dùng cho phép rõ ràng từng thao tác, từng lần (mục 16.4) | `main`: cấm tuyệt đối (mục 13.4) |
+
+**Cập nhật 14/12/2026 cho dòng 2 (bổ sung; dòng bảng được giữ nguyên làm lịch sử):** chỉnh sửa tài liệu `AI_TEAM/` thực hiện trên `feature/ai-team-docs` theo mục 13.9: cả bốn AI khi được giao nhiệm vụ có phạm vi tệp và người dùng đã xác nhận phân công; một AI ghi tại một thời điểm; đăng ký khóa tệp cho mỗi lượt chỉnh sửa (không chỉ khi nhiều AI hoạt động cùng lúc); thao tác Git (kể cả stage và commit) do người dùng thực hiện (quyền 4).
 
 ### 16.2 Đọc và kiểm tra repository
 
