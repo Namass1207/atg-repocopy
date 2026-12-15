@@ -822,30 +822,44 @@
         alert(b.dataset.soon);
       }));
 
+      async function fetchJson(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+        return res.json();
+      }
+
       async function init() {
         const v = "20261207";
-        const [heroes, equipments, enchantments, arcanas, talents] = await Promise.all([
-          fetch(`./data/heroes.json?v=${v}`).then((r) => r.json()),
-          fetch(`./data/equipments.json?v=${v}`).then((r) => r.json()),
-          fetch(`./data/enchantments.json?v=${v}`).then((r) => r.json()),
-          fetch(`./data/arcanas.json?v=${v}`).then((r) => r.json()),
-          fetch(`./data/talents.json?v=${v}`).then((r) => r.json()),
-        ]);
-        st.heroes = heroes;
-        st.equipments = equipments;
-        st.enchantments = enchantments;
-        st.arcanas = arcanas;
-        st.talents = talents;
+        try {
+          const [heroes, equipments, enchantments, arcanas, talents] = await Promise.all([
+            fetchJson(`./data/heroes.json?v=${v}`),
+            fetchJson(`./data/equipments.json?v=${v}`),
+            fetchJson(`./data/enchantments.json?v=${v}`),
+            fetchJson(`./data/arcanas.json?v=${v}`),
+            fetchJson(`./data/talents.json?v=${v}`),
+          ]);
+          st.heroes = heroes;
+          st.equipments = equipments;
+          st.enchantments = enchantments;
+          st.arcanas = arcanas;
+          st.talents = talents;
 
-        document.getElementById("cntHeroes").textContent = heroes.length;
-        document.getElementById("cntEquipments").textContent = equipments.length;
-        document.getElementById("cntEnchantments").textContent = enchantments.length;
-        document.getElementById("cntArcanas").textContent = arcanas.length;
-        document.getElementById("cntTalents").textContent = talents.length;
+          document.getElementById("cntHeroes").textContent = heroes.length;
+          document.getElementById("cntEquipments").textContent = equipments.length;
+          document.getElementById("cntEnchantments").textContent = enchantments.length;
+          document.getElementById("cntArcanas").textContent = arcanas.length;
+          document.getElementById("cntTalents").textContent = talents.length;
 
-        syncUrlAndNav();
-        renderToolbar();
-        renderContent();
+          syncUrlAndNav();
+          renderToolbar();
+          renderContent();
+        } catch (err) {
+          console.error("Lỗi tải dữ liệu Wiki:", err);
+          const root = document.getElementById("wikiContent");
+          if (root) {
+            root.innerHTML = `<div class="wk-empty">Không thể tải dữ liệu Wiki. Vui lòng tải lại trang hoặc thử lại sau.</div>`;
+          }
+        }
       }
 
       init();
