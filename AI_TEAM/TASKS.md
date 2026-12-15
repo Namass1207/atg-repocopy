@@ -8,9 +8,17 @@
 |---|---|
 | `TODO` | Đã tạo, chưa bắt đầu |
 | `IN_PROGRESS` | Đang thực hiện |
+| `COMPLETED` | AI được giao đã hoàn thành chỉnh sửa trong phạm vi nhiệm vụ, đã giải phóng khóa tệp và ghi phiếu bàn giao (chưa phải đã được kiểm tra; thêm ngày 14/12/2026) |
 | `REVIEW` | Đã làm xong, đang chờ kiểm tra/review |
+| `ACCEPTED` | Người dùng chấp nhận kết quả; chỉ người dùng quyết định; không đồng nghĩa với commit hay `DONE` (thêm ngày 14/12/2026) |
 | `BLOCKED` | Bị chặn (ghi rõ lý do và cần gì để gỡ) |
 | `DONE` | Hoàn thành, **đã kiểm tra kết quả thực tế và được người dùng xác nhận** |
+
+**Cập nhật 14/12/2026 (bổ sung; các dòng cũ giữ nguyên):** `COMPLETED` và `ACCEPTED` được thêm theo `README.md` mục 13.9 (nguyên tắc 6). `REVIEW` giữ ý nghĩa chờ kiểm tra/đánh giá. AI được giao được đặt `COMPLETED` và `REVIEW`; `ACCEPTED` và `DONE` chỉ do người dùng quyết định (AI chỉ ghi nhận khi người dùng đã nói rõ, kèm ngày). Nhiệm vụ đang ở `REVIEW` (T-001) giữ nguyên, không đổi hồi tố.
+
+**Bổ sung 14/12/2026 (lượt 17; ghi chú ngay trên được giữ nguyên làm lịch sử, khi khác nhau thì đoạn này là căn cứ):** người dùng đã xác nhận đồng ý với hai phương án do Claude đề xuất (xem `README.md` mục 13.9, đoạn bổ sung lượt 17). (1) AI được giao tự chuyển nhiệm vụ của mình sang `COMPLETED` sau khi hoàn tất và bàn giao kết quả; Claude (Project Coordinator & Analyst) kiểm tra kết quả bàn giao và chuyển sang `REVIEW` khi sẵn sàng đánh giá. Nếu Claude là AI thực hiện, nhật ký trạng thái ghi hai dòng riêng, nêu rõ vai trò thực hiện (`COMPLETED`) và vai trò điều phối (`REVIEW`); Claude không tự xem kết quả của mình là đã được nghiệm thu. Người dùng quyết định `ACCEPTED`; AI không tự ý xác nhận thay người dùng. Khi đó câu "AI được giao được đặt `COMPLETED` và `REVIEW`" ở ghi chú ngày 14/12/2026 và câu về quyền AI đặt `REVIEW` ở mục "Quyền cập nhật nhiệm vụ" đọc theo quy định này. (2) `COMPLETED` và `ACCEPTED` áp dụng chung cho tất cả nhiệm vụ trong `TASKS.md` (mã nguồn, kiểm thử, đánh giá, tài liệu), không hồi tố với nhiệm vụ đã tồn tại trước ngày 14/12/2026; T-001 giữ `REVIEW`.
+
+**Bổ sung 14/12/2026 (lượt 18; các ghi chú ngay trên được giữ nguyên làm lịch sử, khi khác nhau thì đoạn này là căn cứ):** người dùng đã đồng ý với phương án xử lý hai vấn đề còn tồn tại sau lượt 17 (phương án do Claude nêu; quy định là quyết định của người dùng; xem `README.md` mục 13.9, đoạn bổ sung lượt 18). Luồng trạng thái hiện hành: `IN_PROGRESS` → `COMPLETED` (AI được giao) → nếu bàn giao đạt: `REVIEW` (Claude kiểm tra rồi chuyển); nếu chưa đạt: nhiệm vụ chưa sang `REVIEW`, Claude ghi rõ nội dung còn thiếu, lý do và yêu cầu bổ sung (tại `DISCUSSION.md` hoặc `CODE_REVIEW.md` theo `README.md` mục 5, quy tắc 8), AI được giao tự chuyển `COMPLETED` về `IN_PROGRESS`, bổ sung, chuyển lại `COMPLETED` và bàn giao để Claude kiểm tra lần nữa. `ACCEPTED` và `DONE` chỉ do người dùng quyết định. AI chỉ cập nhật trạng thái và nội dung của nhiệm vụ được giao cho mình; không bổ sung quyền cho AI khác sửa nhiệm vụ hoặc đổi trạng thái nhiệm vụ không được giao. Khi đó các câu cũ ghi AI đặt `REVIEW` (ghi chú 14/12/2026 ngay trên bảng và mục "Quyền cập nhật nhiệm vụ") đọc theo quy định này. Không hồi tố: T-001 và các nhiệm vụ đã tồn tại trước ngày 14/12/2026 giữ nguyên trạng thái; T-001 giữ `REVIEW`.
 
 ## Mức độ ưu tiên
 
@@ -34,6 +42,8 @@ Chi tiết: `README.md` mục 13.5–13.8. Chiến lược này do người dùn
 
 **Cập nhật 12/12/2026 (bổ sung; câu trên được giữ nguyên làm lịch sử):** người dùng đã chính thức phê duyệt **mô hình** Task-Based Branch Assignment: nhánh gắn với nhiệm vụ, Claude đề xuất, người dùng phê duyệt từng nhánh, thao tác Git thay đổi repository cần phép trước (chi tiết và phạm vi: `SUMMARIES/DECISIONS.md` dòng ngày 12/12/2026; `README.md` mục 13.5, khối cập nhật 12/12/2026). Vẫn chờ theo D-004 (`OPEN`): bảng vai trò từng nhánh và điều kiện tích hợp vào `custom` (riêng phần "Bảo vệ `custom`" đã phê duyệt ngày 11/12/2026); quy trình quản lý nhánh cho tài liệu `AI_TEAM/` và quyền commit; cơ chế khóa tệp và việc làm tuần tự trên cùng nhánh; cách phê duyệt "Phạm vi chỉnh sửa"; Git Worktree. Các gạch đầu dòng dưới đây về nhánh hiện có, nhánh riêng, khóa tệp và Worktree chưa phải là phê duyệt riêng cho từng chi tiết đó. Phê duyệt mô hình không phải phê duyệt nhánh cụ thể cho nhiệm vụ cụ thể nào; tại thời điểm ghi, không nhiệm vụ nào có trường "Nhánh" ở trạng thái "Đã phê duyệt" (T-001 ghi "Chưa áp dụng").
 
+**Cập nhật 14/12/2026 (bổ sung; đoạn trên được giữ nguyên làm lịch sử):** nhánh cho tài liệu `AI_TEAM/` là `feature/ai-team-docs` (do người dùng tạo từ `custom`); quy trình chỉnh sửa tài liệu ghi ở `README.md` mục 13.9 (sáu nguyên tắc người dùng phê duyệt ngày 14/12/2026). Trường "Nhánh" và "Phạm vi chỉnh sửa" của T-001 giữ nguyên văn. Các nội dung D-004 khác chưa được ghi nhận ở đây: xem `README.md` mục 13.9, phần "Chưa ghi nhận thành quy định".
+
 - Mỗi nhiệm vụ có trường **Nhánh**. Claude ghi nhánh đề xuất (trạng thái "Đề xuất"); chỉ khi người dùng phê duyệt ("Đã phê duyệt", kèm ngày) AI mới được sửa mã nguồn trên nhánh đó.
 - Nhánh hiện có theo mô tả của người dùng: `main` (cấm mọi thao tác), `custom` (chỉ tích hợp/triển khai, không sửa trực tiếp), `feature/fix_update` (sửa lỗi, tính năng mới), `feature/giaodien` (giao diện). Nhiệm vụ độc lập hoặc phạm vi lớn: Claude đề xuất nhánh riêng, gợi ý `feature/T-xxx-ten-ngan`.
 - Không tự ý tạo, chuyển nhánh hay thực hiện thao tác Git làm thay đổi trạng thái repository. Không chuyển nhánh khi AI khác đang làm việc. Nhánh hiện tại của working tree phải trùng nhánh đã phê duyệt của nhiệm vụ; nếu không, dừng và báo cáo.
@@ -52,10 +62,28 @@ Quy trình đầy đủ (đăng ký, cập nhật, giải phóng, khóa bị b�
 - **Không giải phóng khóa của AI khác.** Khóa nghi bị bỏ quên: Claude kiểm tra, ghi đề xuất vào `DISCUSSION.md` và chờ người dùng quyết định.
 - Phát hiện xung đột: dừng sửa, kiểm tra `git diff`, không ghi đè/hoàn nguyên/xóa thay đổi của AI khác, chỉ tiếp tục sau khi thống nhất phương án.
 - Trạng thái khóa: `ACTIVE` (đang giữ) hoặc `RELEASED` (đã giải phóng). Hàng `RELEASED` giữ nguyên làm lịch sử, không xóa.
+- **Cập nhật 14/12/2026 (bổ sung):** mỗi lượt chỉnh sửa tài liệu `AI_TEAM/` đăng ký khóa trước khi sửa và giải phóng khi hoàn thành, kể cả khi chỉ một AI hoạt động; mỗi thời điểm chỉ một AI ghi vào working tree; không tự ý giải phóng khóa khi chưa xác minh trạng thái công việc (`README.md` mục 13.9, nguyên tắc 3 và 4).
 
 | AI giữ khóa | Tệp/phạm vi | Mã nhiệm vụ | Bắt đầu | Trạng thái | Giải phóng lúc |
 |---|---|---|---|---|---|
-| _(chưa có khóa nào; hàng này được thay bằng hàng khóa thực đầu tiên)_ | | | | | |
+| Claude | `AI_TEAM/README.md` | T-001 | 14/12/2026 (không rõ giờ; mốc bắt đầu lượt ghi ở nhật ký trạng thái T-001, lượt 16) | RELEASED | 14/12/2026 (theo mtime `TASKS.md` sau lần ghi phiếu: 13:46:44; hàng sửa ngay sau đó) |
+| Claude | `AI_TEAM/TASKS.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/DISCUSSION.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/SUMMARIES/DECISIONS.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/SUMMARIES/PROJECT_STATE.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/CHANGELOG.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/README.md` | T-001 | 14/12/2026 (không rõ giờ; mốc bắt đầu lượt ghi ở nhật ký trạng thái T-001, lượt 17) | RELEASED | 14/12/2026 (theo mtime `TASKS.md` sau lần ghi phiếu: 18:43:56; hàng sửa ngay sau đó) |
+| Claude | `AI_TEAM/TASKS.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/DISCUSSION.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/SUMMARIES/DECISIONS.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/SUMMARIES/PROJECT_STATE.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/CHANGELOG.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 14/12/2026 (như hàng trên) |
+| Claude | `AI_TEAM/README.md` | T-001 | 14/12/2026 (không rõ giờ; mốc bắt đầu lượt ghi ở nhật ký trạng thái T-001, lượt 18) | RELEASED | 15/12/2026 09:16 (Antigravity hoàn tất phần còn lại của lượt 18 theo ủy quyền của người dùng) |
+| Claude | `AI_TEAM/TASKS.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 15/12/2026 09:16 (như hàng trên) |
+| Claude | `AI_TEAM/DISCUSSION.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 15/12/2026 09:16 (như hàng trên) |
+| Claude | `AI_TEAM/SUMMARIES/DECISIONS.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 15/12/2026 09:16 (như hàng trên) |
+| Claude | `AI_TEAM/SUMMARIES/PROJECT_STATE.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 15/12/2026 09:16 (như hàng trên) |
+| Claude | `AI_TEAM/CHANGELOG.md` | T-001 | 14/12/2026 (không rõ giờ; như hàng trên) | RELEASED | 15/12/2026 09:16 (như hàng trên) |
 
 ## Mẫu nhiệm vụ
 
@@ -82,7 +110,7 @@ Quy trình đầy đủ (đăng ký, cập nhật, giải phóng, khóa bị b�
 
 | Mã | Tên | AI chính | Ưu tiên | Trạng thái | Cập nhật |
 |---|---|---|---|---|---|
-| T-001 | Thiết lập hệ thống AI_TEAM | Claude | P1 | REVIEW | 13/12/2026 |
+| T-001 | Thiết lập hệ thống AI_TEAM | Claude | P1 | REVIEW | 14/12/2026 |
 
 ## Danh sách nhiệm vụ
 
@@ -93,7 +121,7 @@ Quy trình đầy đủ (đăng ký, cập nhật, giải phóng, khóa bị b�
 - **Ưu tiên:** P1
 - **Quy trình:** Rút gọn (chỉ giai đoạn 1 và chờ người dùng xác nhận)
 - **Trạng thái:** REVIEW
-- **Ngày tạo:** 07/12/2026 · **Cập nhật:** 13/12/2026
+- **Ngày tạo:** 07/12/2026 · **Cập nhật:** 14/12/2026
 - **Nhánh:** Chưa áp dụng (nhiệm vụ chỉ sửa tài liệu `AI_TEAM/`); cách xử lý nhánh cho thay đổi tài liệu đang chờ người dùng quyết định ở `DISCUSSION.md` D-004.
 - **Phạm vi chỉnh sửa:** Tài liệu `AI_TEAM/` (README, TASKS, DISCUSSION, CODE_REVIEW, CHANGELOG, `SUMMARIES/`); không gồm mã nguồn và `AGENTS.md`. Chỉ chỉnh sửa khi người dùng yêu cầu rõ trong từng lượt (`README.md` mục 13.7, 16.1).
 - **Tệp liên quan:** `AI_TEAM/README.md`, `AI_TEAM/TASKS.md`, `AI_TEAM/DISCUSSION.md`, `AI_TEAM/CODE_REVIEW.md`, `AI_TEAM/CHANGELOG.md`, `AI_TEAM/ARCHIVE/`, `AI_TEAM/SUMMARIES/` (gồm 3 tệp)
@@ -116,6 +144,9 @@ Quy trình đầy đủ (đăng ký, cập nhật, giải phóng, khóa bị b�
   - 12/12/2026 18:48 · Claude · REVIEW (giữ nguyên, không chuyển trạng thái) · theo yêu cầu của người dùng ngày 12/12/2026, ghi nhận phê duyệt mô hình Task-Based Branch Assignment vào `SUMMARIES/DECISIONS.md`, `DISCUSSION.md` (nhật ký D-004), `README.md` mục 13.5 (khối bổ sung), `TASKS.md` (mục "Nhánh của nhiệm vụ", ngày cập nhật) và `CHANGELOG.md`; không mở rộng sang bảng vai trò từng nhánh, điều kiện tích hợp `custom`, quy trình quản lý nhánh cho tài liệu, khóa tệp, mục 16.3 hay Git Worktree; không chuyển DONE; D-001, D-004 giữ `OPEN` (lượt 13)
   - 13/12/2026 07:48 · Claude · REVIEW (giữ nguyên, không chuyển trạng thái) · cập nhật `SUMMARIES/PROJECT_STATE.md` để phản ánh phê duyệt mô hình Task-Based Branch Assignment ngày 12/12/2026; đây là lượt cập nhật tài liệu tổng hợp trạng thái dự án, không phải nhiệm vụ mới và không có nghiệm thu nào; không chuyển DONE; D-001, D-004 giữ `OPEN` (lượt 14; ghi bổ sung ngày 13/12/2026 ở lượt 15)
   - 13/12/2026 07:51 · Claude · REVIEW (giữ nguyên, không chuyển trạng thái) · lượt cập nhật riêng theo quyền người dùng cấp ngày 13/12/2026: thêm khối đính chính mốc thời gian lượt 13 (phân biệt bắt đầu 12/12/2026 18:48 và hoàn thành khoảng 13/12/2026 07:46; đính chính câu "muộn hơn vài phút"), ghi bổ sung lượt 14 (cập nhật `PROJECT_STATE.md`, lượt cập nhật trạng thái dự án, không phải nhiệm vụ mới hay nghiệm thu) vào `TASKS.md` và `CHANGELOG.md`; đổi trường "Cập nhật" của T-001 sang 13/12/2026; không chuyển DONE; D-001, D-004 giữ `OPEN` (lượt 15; giờ là mốc bắt đầu lượt)
+  - 14/12/2026 10:03 · Claude · REVIEW (giữ nguyên, không chuyển trạng thái) · theo yêu cầu và phân công của người dùng ngày 14/12/2026 (chỉ 6 tệp: `README.md`, `TASKS.md`, `DISCUSSION.md`, `SUMMARIES/DECISIONS.md`, `SUMMARIES/PROJECT_STATE.md`, `CHANGELOG.md`): ghi nhận sáu nguyên tắc quản lý và phát triển tài liệu `AI_TEAM/` trên `feature/ai-team-docs` (`README.md` mục 13.9 và các bổ sung ở mục 10, 13.5, 13.7, 13.8, 16.1), thêm trạng thái `COMPLETED`, `ACCEPTED`, ghi nhận khóa tệp logic; không sửa trường "Nhánh" và "Phạm vi chỉnh sửa" của T-001; không chuyển DONE; D-001, D-004 giữ `OPEN` (lượt 16; giờ là mốc bắt đầu lượt, theo mtime `TASKS.md` sau lần ghi đầu 10:03:14)
+  - 14/12/2026 14:09 · Claude (vai trò điều phối/ghi nhận tài liệu) · REVIEW (giữ nguyên, không chuyển trạng thái) · theo yêu cầu của người dùng ngày 14/12/2026, ghi nhận hai quyết định đã xác nhận về quy trình trạng thái (AI được giao đặt `COMPLETED`, Claude đặt `REVIEW`; `COMPLETED` và `ACCEPTED` áp dụng chung, không hồi tố) vào `README.md` mục 13.9 (và mục 10), `TASKS.md`, `DISCUSSION.md`, `SUMMARIES/DECISIONS.md`, `SUMMARIES/PROJECT_STATE.md`, `CHANGELOG.md`; không chuyển DONE; D-001, D-004 giữ `OPEN` (lượt 17; giờ là mốc bắt đầu lượt, theo mtime `TASKS.md` sau lần ghi đầu 14:09:49)
+  - 14/12/2026 18:47 · Claude (vai trò điều phối/ghi nhận tài liệu) · REVIEW (giữ nguyên, không chuyển trạng thái) · theo yêu cầu của người dùng ngày 14/12/2026, ghi nhận quyết định xử lý hai vấn đề còn tồn tại sau lượt 17: ghi chú bổ sung tại `README.md` mục 6 và 14 dẫn tới mục 13.9, quy trình khi bàn giao chưa đạt yêu cầu (đoạn bổ sung lượt 18 ở mục 13.9), đồng bộ `TASKS.md`, `DISCUSSION.md`, `SUMMARIES/DECISIONS.md`, `SUMMARIES/PROJECT_STATE.md`, `CHANGELOG.md`; không chuyển DONE; D-001, D-004 giữ `OPEN` (lượt 18; giờ là mốc bắt đầu lượt, theo mtime `TASKS.md` sau lần ghi đầu 18:47:03)
 - **Phiếu bàn giao:**
   - **Bàn giao T-001 · Claude → Người dùng · 07/12/2026**
     - Đã làm: tạo 5 tệp trong `AI_TEAM/` (thư mục trước đó rỗng).
@@ -271,3 +302,38 @@ Quy trình đầy đủ (đăng ký, cập nhật, giải phóng, khóa bị b�
     - Vấn đề đã phát hiện: các dòng/tiêu đề gốc của lượt 13 giữ nguyên văn cũ (không sửa), chỉ có khối đính chính bổ sung; mục `CHANGELOG.md` và phiếu lượt 14 là bản ghi bổ sung viết ở lượt này.
     - Việc chưa xong: như phiếu lượt 13 (các phần D-004 còn chờ, trong đó bảng "Gợi ý phân nhóm" và đề xuất nhánh riêng cho nhiệm vụ song song; ghi R-01 và các điểm ngày 10/12 vào `DECISIONS.md`; cấu hình ba AI còn lại; D-001). Chưa archive.
     - Cần xử lý tiếp: người dùng kiểm tra hồ sơ và nghiệm thu `AI_TEAM`; chỉ người dùng chuyển T-001 sang `DONE`.
+
+  - **Bàn giao T-001 · Claude → Người dùng · 14/12/2026 10:03 (mốc bắt đầu) · lượt hoàn thiện 16 (sáu nguyên tắc quản lý tài liệu `AI_TEAM/`)**
+    - Đã làm: theo phân công trực tiếp của người dùng ngày 14/12/2026 (nhiệm vụ T-001; AI phụ trách Claude; phạm vi 6 tệp: `README.md`, `TASKS.md`, `DISCUSSION.md`, `SUMMARIES/DECISIONS.md`, `SUMMARIES/PROJECT_STATE.md`, `CHANGELOG.md`; nội dung: ghi nhận sáu nguyên tắc), đã đăng ký khóa 6 tệp ở đầu lượt; ghi nhận sáu nguyên tắc (nhánh `feature/ai-team-docs`, phân công, chỉnh sửa tuần tự, khóa tệp, quyền thao tác Git, `COMPLETED`/`REVIEW`/`ACCEPTED`) vào `README.md` mục 13.9 và các bổ sung ở mục 10, 13.5, 13.7, 13.8, 16.1; thêm trạng thái `COMPLETED`, `ACCEPTED` vào bảng trạng thái của `TASKS.md`; ghi `DECISIONS.md`, `DISCUSSION.md` (D-004), `PROJECT_STATE.md`, `CHANGELOG.md`; phân biệt quyết định đã phê duyệt trước đây, quyết định phê duyệt trong nhiệm vụ này và nội dung chưa ghi nhận. Chỉ bổ sung, không sửa hay xóa nội dung cũ. Chi tiết: `CHANGELOG.md`, mục 14/12/2026 10:03. Với lượt này: chỉnh sửa đã hoàn thành, khóa đã giải phóng, đang chờ người dùng kiểm tra; trạng thái T-001 giữ `REVIEW`.
+    - Tệp đã đọc/sửa: đọc toàn bộ `README.md`, `SUMMARIES/DECISIONS.md`, `DISCUSSION.md`, `SUMMARIES/PROJECT_STATE.md`; đọc đầu `TASKS.md` (đến T-001) và cuối `CHANGELOG.md`; đọc `.git/HEAD`, `.git/logs/HEAD`, `.vercelignore`; sửa 6 tệp trong phạm vi. Không sửa `AGENTS.md`, mã nguồn, `CODE_REVIEW.md`, `SUMMARIES/ARCHIVE_INDEX.md`, thân D-004.
+    - Tình trạng Git: nhánh hiện tại `feature/ai-team-docs` (đọc `.git/HEAD`, 14/12/2026); mục cuối reflog khi đọc đầu lượt là commit `chore: loại bỏ AI_TEAM ra khỏi Vercel deployment` lúc 14/12/2026 09:28, nên các thay đổi của lượt này (ghi từ 10:03) chưa nằm trong commit nào tính đến lần đọc đó. Chưa xác minh `git status`/`git diff` (công cụ không chạy lệnh Git). Không stage, không commit, không đổi nhánh.
+    - Khóa tệp đã giải phóng: 6 hàng khóa của lượt này đổi sang `RELEASED` (thời điểm ghi ở bảng "Khóa tệp").
+    - Kiểm thử đã chạy: đối chiếu diff của từng lệnh sửa; đọc lại các phần đã ghi; đối chiếu chéo nhất quán giữa 6 tài liệu (kết quả báo cáo trong phản hồi của lượt này); không có mã để chạy kiểm thử.
+    - Vấn đề đã phát hiện: (1) một số câu cũ còn ghi "chờ D-004" (ví dụ trường "Nhánh" của T-001, `README.md` mục 13.7, khối 12/12/2026 ở 13.5, dòng chờ ở `DECISIONS.md`); giữ nguyên làm lịch sử, đã có khối/câu bổ sung nêu mục 13.9 là căn cứ. (2) `COMPLETED`, `ACCEPTED` được thêm vào bảng trạng thái chung của `TASKS.md` (không hồi tố); nguyên tắc người dùng nêu chưa chỉ rõ ai chuyển `COMPLETED` sang `REVIEW`, hiện theo quyền hiện hành AI được giao được đặt cả hai; cần người dùng xác nhận nếu muốn khác. (3) `.vercelignore` (ngoài `AI_TEAM/`) đã được người dùng cập nhật bằng commit riêng; lượt này chỉ đọc. (4) Phiếu lượt 13 ghi `PROJECT_STATE.md` chưa phản ánh phê duyệt ngày 12/12: nội dung lịch sử, đã bổ sung ở lượt 14. (5) Chưa đếm số dòng các tệp Tầng 1 nên chưa đối chiếu ngưỡng ở `README.md` mục 15.4.
+    - Việc chưa xong: các nội dung D-004 chưa ghi nhận thành quy định (bảng vai trò từng nhánh và điều kiện, quyền hạn tích hợp vào `custom`, đề xuất nhánh riêng cho nhiệm vụ song song, đồng bộ Git Merge và xử lý xung đột, cách phê duyệt phạm vi chỉnh sửa mã nguồn, quy trình tích hợp tài liệu sang nhánh khác); ghi R-01 và các điểm ngày 10/12 vào `DECISIONS.md`; cấu hình ba AI còn lại; D-001. Chưa archive.
+    - Cần xử lý tiếp: người dùng kiểm tra kết quả lượt này và quyết định chấp nhận (`ACCEPTED`) hay yêu cầu sửa; thao tác Git (stage, commit) do người dùng thực hiện; nghiệm thu T-001 (chỉ người dùng chuyển `DONE`).
+
+  - **Bàn giao T-001 · Claude → Người dùng · 14/12/2026 14:09 (mốc bắt đầu) · lượt hoàn thiện 17 (quy định chuyển trạng thái `COMPLETED`, `REVIEW` và phạm vi áp dụng)**
+    - Đã làm: theo yêu cầu của người dùng ngày 14/12/2026 (nhiệm vụ T-001; AI phụ trách Claude, vai trò thực hiện ghi tài liệu và vai trò điều phối; phạm vi 6 tệp: `README.md`, `TASKS.md`, `DISCUSSION.md`, `SUMMARIES/DECISIONS.md`, `SUMMARIES/PROJECT_STATE.md`, `CHANGELOG.md`), đã đăng ký khóa 6 tệp ở đầu lượt; ghi nhận hai quyết định người dùng xác nhận (đồng ý với hai phương án do Claude đề xuất): (1) AI được giao tự đặt `COMPLETED`, Claude (Project Coordinator & Analyst) kiểm tra bàn giao và đặt `REVIEW`, Claude thực hiện thì phân biệt vai trò và không tự xem là đã nghiệm thu, người dùng quyết định `ACCEPTED`; (2) `COMPLETED` và `ACCEPTED` áp dụng chung cho mọi nhiệm vụ trong `TASKS.md`, không hồi tố, T-001 giữ `REVIEW`. Chỉ bổ sung, không sửa hay xóa nội dung cũ. Chi tiết: `CHANGELOG.md`, mục 14/12/2026 14:09. Về trạng thái: lượt này là lượt ghi tài liệu của chính Claude; theo quy định vừa ghi nhận, Claude chỉ báo đã hoàn tất chỉnh sửa và bàn giao (khóa đã giải phóng), chưa đặt trạng thái nào cho T-001 và không xem kết quả này là đã được nghiệm thu; việc chấp nhận thuộc người dùng.
+    - Tệp đã đọc/sửa: đọc `PROJECT_STATE.md` (đầu tệp) để lấy vị trí cập nhật; sửa 6 tệp trong phạm vi bằng các đoạn bổ sung đã có diff; không đọc lại toàn bộ các tệp khác vì các vị trí cần bổ sung đã được ghi ở lượt 16. Không sửa `AGENTS.md`, mã nguồn, `CODE_REVIEW.md`, `SUMMARIES/ARCHIVE_INDEX.md`, thân D-004.
+    - Tình trạng Git: không thao tác Git, không đọc lại `.git` trong lượt này; tình trạng gần nhất đã ghi ở phiếu lượt 16 và `PROJECT_STATE.md` (nhánh `feature/ai-team-docs`; hai commit 14/12/2026 08:17 và 09:28). Các thay đổi của lượt này chưa xác minh được là đã commit hay chưa (`git status` chưa xác minh). Không stage, không commit, không đổi nhánh.
+    - Khóa tệp đã giải phóng: 6 hàng khóa của lượt 17 đổi sang `RELEASED` (thời điểm ghi ở bảng "Khóa tệp").
+    - Kiểm thử đã chạy: đối chiếu diff của từng lệnh sửa; đọc lại các phần đã ghi; đối chiếu chéo nhất quán giữa 6 tài liệu (kết quả báo cáo trong phản hồi của lượt này); không có mã để chạy kiểm thử.
+    - Vấn đề đã phát hiện: các câu cũ ghi AI đặt `REVIEW` khi xong còn nguyên ở `README.md` (mục 6, 10, nguyên tắc 6 của 13.9, 14), `TASKS.md` và dòng quyết định cũ; giữ nguyên theo append-only, các đoạn bổ sung lượt 17 nêu rõ là căn cứ (mục 6 và 14 chỉ được nêu tên trong đoạn bổ sung ở 13.9, chưa có đoạn trỏ riêng tại chỗ). Quy định chưa nêu trường hợp AI được giao không phải Claude mà Claude thấy kết quả bàn giao chưa sẵn sàng (nhiệm vụ ở `COMPLETED` hay quay lại `IN_PROGRESS`): chưa có quyết định, không tự đặt thêm quy tắc.
+    - Việc chưa xong: các nội dung D-004 chưa ghi nhận thành quy định (bảng vai trò từng nhánh và điều kiện, quyền hạn tích hợp vào `custom`, đề xuất nhánh riêng cho nhiệm vụ song song, đồng bộ Git Merge và xử lý xung đột, cách phê duyệt phạm vi chỉnh sửa mã nguồn, quy trình tích hợp tài liệu sang nhánh khác); ghi R-01 và các điểm ngày 10/12 vào `DECISIONS.md`; cấu hình ba AI còn lại; D-001. Chưa archive.
+    - Cần xử lý tiếp: người dùng kiểm tra kết quả lượt này và quyết định chấp nhận hay yêu cầu sửa; thao tác Git (stage, commit) do người dùng thực hiện; nghiệm thu T-001 (chỉ người dùng chuyển `DONE`).
+
+  - **Bàn giao T-001 · Claude (khởi tạo) & Antigravity (hoàn tất theo ủy quyền) → Người dùng · 15/12/2026 09:16 · lượt hoàn thiện 18 (liên kết README mục 6, 14 và quy trình xử lý bàn giao chưa đạt yêu cầu)**
+    - Đã làm: theo phê duyệt của người dùng ngày 14/12/2026 và ủy quyền trực tiếp cho Antigravity ngày 15/12/2026 để hoàn tất phần còn lại của lượt 18 (do Claude tạm thời hết hạn mức):
+      - `README.md` (Claude đã ghi trước đó): bổ sung ghi chú tại mục 6 và mục 14 dẫn tới mục 13.9; bổ sung đoạn lượt 18 tại mục 13.9 về quy trình xử lý khi bàn giao chưa đạt yêu cầu, giới hạn quyền và nguyên tắc không hồi tố.
+      - `TASKS.md`: giữ đoạn bổ sung lượt 18 dưới bảng trạng thái (Claude đã ghi); giải phóng 6 hàng khóa tệp của lượt 18 sang `RELEASED`; bổ sung phiếu bàn giao lượt 18.
+      - `DISCUSSION.md` (D-004) và `SUMMARIES/DECISIONS.md` (Claude đã ghi trước đó): ghi nhận quyết định lượt 18.
+      - `SUMMARIES/PROJECT_STATE.md` (Antigravity bổ sung): cập nhật dòng "Cập nhật lần cuối" và thêm sub-bullet lượt 18 ở mục Git.
+      - `CHANGELOG.md` (Antigravity bổ sung): thêm mục ghi nhận lượt 18.
+    - Tệp đã đọc/sửa: đọc `.git/HEAD` (nhánh `feature/ai-team-docs`), `README.md` (mục 6, 13.9, 14), `TASKS.md`, `DISCUSSION.md` (D-004), `SUMMARIES/DECISIONS.md`, `SUMMARIES/PROJECT_STATE.md`, `CHANGELOG.md`. Chỉnh sửa `SUMMARIES/PROJECT_STATE.md`, `TASKS.md`, `CHANGELOG.md`. Không sửa `AGENTS.md`, mã nguồn, `CODE_REVIEW.md`, `SUMMARIES/ARCHIVE_INDEX.md`.
+    - Tình trạng Git: nhánh hiện tại `feature/ai-team-docs` (đọc `.git/HEAD`). Không chạy lệnh Git, không stage, không commit, không đổi nhánh.
+    - Khóa tệp đã giải phóng: 6 hàng khóa của lượt 18 đã chuyển sang `RELEASED`.
+    - Kiểm thử đã chạy: đọc đối chiếu lại các đoạn liên quan giữa `README.md` (mục 6, 13.9, 14), `TASKS.md`, `DISCUSSION.md`, `SUMMARIES/DECISIONS.md`, `SUMMARIES/PROJECT_STATE.md`, `CHANGELOG.md`; xác nhận không mâu thuẫn, không hồi tố T-001 (`REVIEW`) và D-004 (`OPEN`).
+    - Vấn đề đã phát hiện: không có mâu thuẫn mới.
+    - Việc chưa xong: các nội dung D-004 chưa ghi nhận thành quy định; cấu hình ba AI còn lại; D-001; chưa archive.
+    - Cần xử lý tiếp: người dùng kiểm tra kết quả lượt 18; thao tác Git do người dùng thực hiện; nghiệm thu T-001 (chỉ người dùng chuyển `DONE`).
